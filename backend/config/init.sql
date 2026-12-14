@@ -84,12 +84,12 @@ CREATE TABLE books (
     filename VARCHAR(255) NOT NULL,
     title VARCHAR(100) NOT NULL,
     author VARCHAR(100) NOT NULL,
-    category_id int NOT NULL,
+    category_id int NULL,
     pages INT DEFAULT 0,
     file_path VARCHAR(255) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
-    FOREIGN KEY (category_id) REFERENCES category(id) ON DELETE CASCADE
+    FOREIGN KEY (category_id) REFERENCES category(id) ON DELETE SET NULL
 );
 
 CREATE TABLE category (
@@ -219,7 +219,7 @@ CREATE PROCEDURE sp_find_books_by_user(IN p_user_id INT)
 BEGIN
     SELECT b.id, b.user_id, b.filename, b.title, b.author, b.category_id, c.name as category, b.pages, b.file_path, b.created_at
     FROM books b
-    JOIN category c ON b.category_id = c.id
+    LEFT JOIN category c ON b.category_id = c.id
     WHERE b.user_id = p_user_id;
 END //
 
@@ -232,7 +232,7 @@ CREATE PROCEDURE sp_find_book_by_id(IN p_id INT, IN p_user_id INT)
 BEGIN
     SELECT b.id, b.user_id, b.filename, b.title, b.author, b.category_id, c.name as category, b.pages, b.file_path, b.created_at
     FROM books b
-    JOIN category c ON b.category_id = c.id
+    LEFT JOIN category c ON b.category_id = c.id
     WHERE b.id = p_id AND b.user_id = p_user_id;
 END //
 

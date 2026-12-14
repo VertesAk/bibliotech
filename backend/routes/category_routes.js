@@ -10,7 +10,7 @@
 const express = require('express');
 const router = express.Router();
 const categoryController = require('../controllers/category_controller');
-const { verifyToken } = require('../middleware/auth_middleware');
+const { verifyToken, isAdmin } = require('../middleware/auth_middleware');
 const { validateCategoryCreate, validateCategoryDelete } = require('../middleware/validation_middleware');
 
 /**
@@ -25,13 +25,13 @@ router.get('/', categoryController.getAllCategories);
  * @brief Crea una nueva categoría.
  * @note Ruta protegida: requiere token de usuario autenticado y validación de entrada.
  */
-router.post('/', verifyToken, validateCategoryCreate, categoryController.createCategory);
+router.post('/', verifyToken, isAdmin, validateCategoryCreate, categoryController.createCategory);
 
 /**
  * @route DELETE /api/categories/:id
  * @brief Elimina una categoría por su identificador único.
  * @note Ruta protegida: requiere token de usuario autenticado y validación sintáctica del ID.
  */
-router.delete('/:id', verifyToken, validateCategoryDelete, categoryController.deleteCategory);
+router.delete('/:id', verifyToken, isAdmin, validateCategoryDelete, categoryController.deleteCategory);
 
 module.exports = router;

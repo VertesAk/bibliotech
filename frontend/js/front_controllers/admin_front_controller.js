@@ -7,7 +7,27 @@
  * @date Octubre 2026
  */
 
- document.addEventListener('DOMContentLoaded', loadUsers);
+ let cachedCategories = [];
+
+ document.addEventListener('DOMContentLoaded', () => {
+     loadUsers();
+     loadCategories();
+
+     const btnCreate = document.getElementById('btnOpenCreateCategory');
+     const btnDelete = document.getElementById('btnOpenDeleteCategory');
+
+     if (btnCreate) {
+         btnCreate.addEventListener('click', () => {
+             showCreateCategoryModal(handleCreateCategory);
+         });
+     }
+
+     if (btnDelete) {
+         btnDelete.addEventListener('click', () => {
+             showDeleteCategoryModal(cachedCategories, handleDeleteCategory);
+         });
+     }
+ });
 
  /**
   * @brief Solicita al servidor el listado de usuarios y delega la renderización.
@@ -95,5 +115,70 @@
      catch (error) 
      {
          showModal('Error al eliminar usuario', error.message);
+     }
+ }
+
+ /**
+  * @brief Carga las categorías desde la API y puebla el selector del panel admin.
+  */
+ async function loadCategories() 
+ {
+     try 
+     {
+         cachedCategories = await apiService.request('/categories', 'GET');
+         const select = document.getElementById('adminCategorySelect');
+         if (!select) return;
+         select.replaceChildren();
+         cachedCategories.forEach(cat => 
+         {
+             const option = document.createElement('option');
+             option.value = cat.id;
+             option.textContent = cat.name;
+             select.appendChild(option);
+         });
+     } 
+     catch (error) 
+     {
+         showModal('Error al cargar categorías', error.message);
+     }
+ }
+
+ /**
+  * @brief Crea una nueva categoría (solo admin).
+  * @param {string} name - Nombre de la categoría.
+  */
+ async function handleCreateCategory(name) 
+ {
+     try 
+     {
+         await apiService.request('/categories', 'POST', { name });
+         const modal = document.getElementById('createCategoryModal');
+         if (modal) modal.remove();
+         showModal('Éxito', 'Categoría creada correctamente');
+         await loadCategories();
+     } 
+     catch (error) 
+     {
+         showModal('Error al crear categoría', error.message);
+     }
+ }
+
+ /**
+  * @brief Elimina una categoría por ID (solo admin).
+  * @param {number} id - Identificador de la categoría.
+  */
+ async function handleDeleteCategory(id) 
+ {
+     try 
+     {
+         await apiService.request(`/categories/${id}`, 'DELETE');
+         const modal = document.getElementById('deleteCategoryModal');
+         if (modal) modal.remove();
+         showModal('Éxito', 'Categoría eliminada correctamente');
+         await loadCategories();
+     } 
+     catch (error) 
+     {
+         showModal('Error al eliminar categoría', error.message);
      }
  }

@@ -32,10 +32,11 @@
      user: process.env.DB_USER,
      password: process.env.DB_PASS,
      database: process.env.DB_NAME,
-     waitForConnections: true,
-     connectionLimit: 10, // MÃ¡ximo de conexiones simultÃ¡neas permitidas
-     queueLimit: 0
- });
+    waitForConnections: true,
+    connectionLimit: 10, // Máximo de conexiones simultáneas permitidas
+    queueLimit: 0,
+    allowPublicKeyRetrieval: true
+});
 
  // Exportamos la promesa del pool para poder utilizar async/await en la capa de Repositorios
  module.exports = pool.promise();

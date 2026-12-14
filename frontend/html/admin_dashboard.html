@@ -40,6 +40,24 @@
             </tbody>
         </table>
     </div>
+
+    <div class="w3-margin-top w3-padding-top">
+        <h2 class="w3-text-white">Gestión de Categorías</h2>
+        <p>Crear o eliminar categorías disponibles para los libros.</p>
+        <div class="vault-card w3-padding w3-round">
+            <div class="w3-row">
+                <div class="w3-col s6">
+                    <label>Categorías existentes</label>
+                </div>
+                <div class="w3-col s6 w3-right-align">
+                    <button type="button" id="btnOpenCreateCategory" class="w3-button w3-teal w3-tiny w3-round" title="Agregar Categoría">+ Nueva</button>
+                    <button type="button" id="btnOpenDeleteCategory" class="w3-button w3-red w3-tiny w3-round" title="Eliminar Categoría">- Eliminar</button>
+                </div>
+            </div>
+            <select class="w3-select w3-border w3-round w3-black w3-text-white w3-margin-top" id="adminCategorySelect">
+            </select>
+        </div>
+    </div>
 </div>
 
 <script src="../js/services/api_service.js"></script>
